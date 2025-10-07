@@ -1,0 +1,216 @@
+package uv.app;
+
+import org.testng.annotations.Test;
+
+import com.google.common.io.Files;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.testng.annotations.Test;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.TouchAction;
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.touch.offset.PointOption;
+import java.io.File;
+import java.io.IOException;
+
+public class Diagnostics{
+	
+public IOSDriver driver;
+	
+	public Diagnostics(IOSDriver d) {
+		driver = d;
+
+	}
+	
+	@Test
+	public void start1() throws InterruptedException {
+
+		try {
+			Thread.sleep(5000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		WebElement ele11 = driver.findElement(AppiumBy.iOSClassChain(
+				"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]"));
+
+		Map<String, Object> params11 = new HashMap<String, Object>();
+
+		params11.put("direction", "left");
+		params11.put("element", ((RemoteWebElement) ele11).getId());
+		driver.executeScript("mobile:swipe", params11);
+
+		 WebElement ele12
+		 =driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]"));
+
+		Map<String, Object> params12= new HashMap<String, Object>();
+
+		params12.put("direction", "left");
+		params12.put("element", ((RemoteWebElement)ele12).getId());
+	    driver.executeScript("mobile:swipe", params12);
+		try {
+			Thread.sleep(7000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		WebElement ele14 = driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeScrollView"));
+
+		Map<String, Object> params14 = new HashMap<String, Object>();
+
+		params14.put("direction", "up");
+		params14.put("element", ((RemoteWebElement) ele14).getId());
+		driver.executeScript("mobile:swipe", params14);
+
+		try {
+			Thread.sleep(6000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		TouchAction touchAction9 = new TouchAction(driver);
+		int k = 61; // X-coordinate
+		int l = 383; // Y-coordinate
+
+		touchAction9.tap(PointOption.point(k, l)).perform();
+		Thread.sleep(5000);
+
+		driver.findElement(AppiumBy.iOSClassChain(
+				"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeButton"))
+				.click();
+       Thread.sleep(5000);
+		TouchAction touchAction92 = new TouchAction(driver);
+		int k7 = 77; // X-coordinate
+		int l9 = 520; // Y-coordinate
+		touchAction92.tap(PointOption.point(k7, l9)).perform();
+		Thread.sleep(5000);
+		WebElement ele16 = driver.findElement(By.xpath("//XCUIElementTypeApplication[@name=\"Ultraviolette\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeImage[2]"));
+
+		Map<String, Object> params16 = new HashMap<String, Object>();
+
+		params16.put("direction", "right");
+		params16.put("element", ((RemoteWebElement) ele16).getId());
+		driver.executeScript("mobile:swipe", params16);
+		Thread.sleep(6000);
+		driver.findElement(AppiumBy.accessibilityId("View")).click();
+	
+//VIEW BACK
+		TouchAction touchAction11 = new TouchAction(driver);
+		int f = 37; // X-coordinate
+		int p = 315; // Y-coordinate
+
+		touchAction11.tap(PointOption.point(f, p)).perform();
+//ENERGY BACK
+		Thread.sleep(5000);
+		TouchAction touchAction17 = new TouchAction(driver);
+		int f1 = 30; // X-coordinate
+		int p1 = 315; // Y-coordinate
+
+		touchAction17.tap(PointOption.point(f1, p1)).perform();
+
+		//TouchAction touchAction16 = new TouchAction(driver);
+		//int f2 = 31; // X-coordinate
+		//int p2 = 308; // Y-coordinate
+
+		//touchAction16.tap(PointOption.point(f2, p2)).perform();
+Thread.sleep(5000);
+		driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Schedule Service\"`]")).click();
+
+		driver.findElement(AppiumBy.accessibilityId("REGULAR")).click();
+		driver.findElement(AppiumBy.accessibilityId("Description")).sendKeys(
+				"Service is a word that we always use in our daily lives. It acts as an important role in many businesses and is a leading indicator to measure customer loyalty. Service is a kind of product that is not physical and not tangible such as some medical care and food delivery. These are the things that people cannot touch or feel. Kolter (2000) suggested that a service is an act or performance that one party can offer to another that is essentially intangible and does not result in the ownership of anything. ");
+
+		driver.findElement(AppiumBy.accessibilityId("PHOTOS")).click();
+
+		driver.findElement(AppiumBy.iOSClassChain(
+				"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[5]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther"))
+				.click();
+
+		Thread.sleep(3000);
+		driver.findElement(AppiumBy.accessibilityId("Allow Full Access")).click();
+
+		driver.findElement(AppiumBy.accessibilityId("Photo, 09 August 2012, 12:22 AM")).click();
+		driver.findElement(AppiumBy.accessibilityId("Add")).click();
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.findElement(AppiumBy.iOSClassChain(
+				"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[5]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther"))
+				.click();
+
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.findElement(AppiumBy.accessibilityId("Photo, 09 August 2012, 3:25 AM")).click();
+		driver.findElement(AppiumBy.accessibilityId("Add")).click();
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.findElement(AppiumBy.iOSClassChain(
+				"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[5]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther"))
+				.click();
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.findElement(AppiumBy.accessibilityId("Photo, 09 August 2012, 2:59 AM")).click();
+		driver.findElement(AppiumBy.accessibilityId("Add")).click();
+		driver.findElement(AppiumBy.accessibilityId("Submit")).click();
+		try {
+			Thread.sleep(9000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeImage[`label == 'ISSUE'`]")).click();
+		driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeTextField[`label == \"Description\"`]")).sendKeys(
+				"Service dominant logic (SDL) is another way to see service. The conventional nation views service as the dominant logic for marketing. However, under the service dominant logic, it is viewed that service is the governing marketing phenomenon as it unifies different relationships from marketing to production and from consumption to resource pronouncement. Vargo and Lush (2004) define is SDL implies that all businesses are service businesses and covers all economic and social activities. They also mention that service is the exchange of service and it is the main process of using resources to benefit other parties. ");
+		driver.findElement(AppiumBy.accessibilityId("PHOTOS")).click();
+		driver.findElement(AppiumBy.accessibilityId("Submit")).click();
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		Thread.sleep(5000);
+		driver.findElement(AppiumBy.accessibilityId("ACCIDENT")).click();
+		driver.findElement(AppiumBy.accessibilityId("Description")).sendKeys(
+				"Although most paragraphs should have a topic sentence, there are a few situations when a paragraph might not need a topic sentence. For example, you might be able to omit a topic sentence in a paragraph that narrates a series of events, if a paragraph continues developing an idea that you introduced (with a topic sentence) in the previous paragraph, or if all the sentences and details in a paragraph clearly refer—perhaps indirectly—to a main point. The vast majority of your paragraphs, however, should have a topic sentence.\n"
+						+ "\n" + "");
+		driver.findElement(AppiumBy.accessibilityId("PHOTOS")).click();
+		try {
+			Thread.sleep(4000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		driver.findElement(AppiumBy.accessibilityId("Submit")).click();
+		driver.findElement(AppiumBy.iOSClassChain(
+				"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeButton[1]"))
+				.click();
+
+	}
+}
+

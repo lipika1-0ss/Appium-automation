@@ -1,0 +1,238 @@
+package uv.app;
+
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.testng.annotations.Test;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.TouchAction;
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.touch.offset.PointOption;
+
+public class Controls  {
+public IOSDriver driver;
+ExtentReports extent;
+	
+	public Controls(IOSDriver d) {
+		driver = d;
+		
+	}
+	
+	@BeforeTest
+	public void config()
+	{
+	String path=	System.getProperty("user.dir")+"\\reports\\index.html";
+		ExtentSparkReporter reporter =new ExtentSparkReporter(path);
+		reporter.config().setReportName("Web Automation Results");
+		reporter.config().setDocumentTitle("Test Result");
+		
+		
+		 extent = new ExtentReports();
+		extent.attachReporter(reporter);
+		extent.setSystemInfo("Tester", "Lipika");
+		
+	}
+	@Test
+	public void Control() throws InterruptedException {
+
+		Thread.sleep(5000);
+
+		for (int j = 0; j < 3; j++) {
+			WebElement ele = driver.findElement(AppiumBy.iOSClassChain(
+					"**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]"));
+
+			Map<String, Object> params = new HashMap<String, Object>();
+
+			params.put("direction", "left");
+			params.put("element", ((RemoteWebElement) ele).getId());
+
+			driver.executeScript("mobile:swipe", params);
+			try {
+				Thread.sleep(4000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			try {
+				Thread.sleep(4000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			WebElement ele2 = driver.findElement(By.xpath(
+					"//XCUIElementTypeApplication[@name=\"Ultraviolette\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeScrollView"));
+
+			Map<String, Object> params1 = new HashMap<String, Object>();
+
+			params1.put("direction", "up");
+			params1.put("element", ((RemoteWebElement) ele2).getId());
+
+			driver.executeScript("mobile:swipe", params1);
+
+			try {
+				Thread.sleep(5000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			driver.findElement(AppiumBy.accessibilityId("PERFORMANCE")).click();
+			// jet hold on off
+			TouchAction touchAction9 = new TouchAction(driver);
+			int k = 125; // X-coordinate
+			int l = 402; // Y-coordinate
+
+			touchAction9.tap(PointOption.point(k, l)).perform();
+			try {
+				Thread.sleep(3000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			TouchAction touchAction19 = new TouchAction(driver);
+			int i = 125; // X-coordinate
+			int v = 402; // Y-coordinate
+
+			touchAction19.tap(PointOption.point(i, v)).perform();
+			// change dual to mono.
+			try {
+				Thread.sleep(3000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			TouchAction touchAction12 = new TouchAction(driver);
+			int h = 127; // X-coordinate
+			int b = 530; // Y-coordinate
+
+			touchAction12.tap(PointOption.point(h, b)).perform();
+
+			TouchAction touchAction14 = new TouchAction(driver);
+			int j1 = 125; // X-coordinate
+			int o = 658; // Y-coordinate
+
+			touchAction12.tap(PointOption.point(j, o)).perform();
+			// Thread.sleep(5000);
+			// driver.findElement(AppiumBy.accessibilityId("TC")).click();
+
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[7]")).click();
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[6]")).click();
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[5]")).click();
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]")).click();
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]")).click();
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]")).click();
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[1]")).click();
+
+			Thread.sleep(5000);
+
+//WebElement ele8=	driver.findElement(AppiumBy.accessibilityId("GET IT NOW"));
+//Map<String, Object> params0 = new HashMap<String, Object>();
+
+//params0.put("direction", "down");
+//params0.put("element", ((RemoteWebElement)ele8).getId());
+
+//driver.executeScript("mobile:scroll", params0);
+
+			driver.findElement(AppiumBy.accessibilityId("ENERGY")).click();
+			driver.findElement(AppiumBy.accessibilityId("View")).click();
+			try {
+				Thread.sleep(6000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			driver.findElement(By.xpath(
+					"//XCUIElementTypeApplication[@name=\"Ultraviolette\"]/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeButton"))
+					.click();
+			try {
+				Thread.sleep(2000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeStaticText[`label == \"TRIPS\"`]")).click();
+			Thread.sleep(3000);
+			driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Reset\"`][1]")).click();
+			Thread.sleep(3000);
+			driver.findElement(AppiumBy.accessibilityId("Reset")).click();
+			Thread.sleep(4000);
+			driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Reset\"`][2]")).click();
+			Thread.sleep(3000);
+			driver.findElement(AppiumBy.accessibilityId("Reset")).click();
+			Thread.sleep(4000);
+			driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Reset\"`][3]")).click();
+			Thread.sleep(3000);
+			driver.findElement(AppiumBy.accessibilityId("Reset")).click();
+			Thread.sleep(4000);
+			driver.findElement(AppiumBy.accessibilityId("CONSOLE")).click();
+			Thread.sleep(5000);
+			TouchAction touchAction90 = new TouchAction(driver);
+			int k1= 112; // X-coordinate
+			int l1 = 396; // Y-coordinate
+
+			touchAction90.tap(PointOption.point(k1, l1)).perform();
+		
+
+			Thread.sleep(3000);
+			TouchAction touchAction91 = new TouchAction(driver);
+			int k2= 112; // X-coordinate
+			int l2 = 396; // Y-coordinate
+
+			touchAction91.tap(PointOption.point(k2, l2)).perform();
+			Thread.sleep(4000);
+			TouchAction touchAction92= new TouchAction(driver);
+			int k3= 323; // X-coordinate
+			int l3 = 391; // Y-coordinate
+
+			touchAction92.tap(PointOption.point(k3, l3)).perform();
+			
+			Thread.sleep(4000);
+			TouchAction touchAction96= new TouchAction(driver);
+			int k4= 323; // X-coordinate
+			int l4 = 391; // Y-coordinate
+
+			touchAction92.tap(PointOption.point(k4, l4)).perform();
+			Thread.sleep(4000);
+			
+			TouchAction touchAction97= new TouchAction(driver);
+			int k5= 323; // X-coordinate
+			int l5 = 391; // Y-coordinate
+
+			touchAction92.tap(PointOption.point(k5, l5)).perform();
+			Thread.sleep(5000);
+			TouchAction touchAction98= new TouchAction(driver);
+			int k6= 165; // X-coordinate
+			int l6 = 517; // Y-coordinate
+
+			touchAction92.tap(PointOption.point(k6, l6)).perform();
+		
+			Thread.sleep(3000);
+			driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeButton[`label == \"Remove\"`][1]")).click();
+			Thread.sleep(5000);
+			driver.findElement(AppiumBy.accessibilityId("Remove")).click();
+			Thread.sleep(6000);	
+			
+			WebElement ele4 = driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[4]/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeImage"));
+
+			Map<String, Object> params4 = new HashMap<String, Object>();
+
+			params4.put("direction", "down");
+			params4.put("element", ((RemoteWebElement) ele4).getId());
+
+			driver.executeScript("mobile:swipe", params4);
+
+			
+			
+
+		}
+	}
+}

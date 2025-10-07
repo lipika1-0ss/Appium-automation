@@ -1,0 +1,35 @@
+package uv.app.framework;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
+import org.openqa.selenium.support.PageFactory;
+
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import uv.app.FormPage;
+
+public class Actions extends  FormPage{
+	
+public IOSDriver driver;
+	
+	public Actions(IOSDriver driver)
+	{super(driver);
+		
+		this.driver=driver; 
+	
+	}
+	
+	public void swipe(WebElement ele)
+	{
+		Map<String, Object> params = new HashMap<String, Object>();
+
+		 params.put("direction", "up");
+		 params.put("element",((RemoteWebElement)ele).getId());
+
+		driver.executeScript("mobile:swipe", params);
+}
+	
+}

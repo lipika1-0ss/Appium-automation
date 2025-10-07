@@ -1,0 +1,58 @@
+package uv.app;
+
+import java.io.IOException;
+import java.net.MalformedURLException;
+
+import org.testng.annotations.Test;
+
+public class Entrylevel {
+	
+	
+@Test
+public void main()  
+
+{
+	try {
+	BaseTest base = new BaseTest();
+	base.Configure();
+
+	// Create all the instances of each modules.
+	Onboarding onBorading = new Onboarding(base.driver);
+	Diagnostics diagnostic = new Diagnostics(base.driver);
+	Navigation navigation= new Navigation(base.driver);
+	Controls control=new Controls(base.driver);
+	Assist ass=new Assist(base.driver);
+	Settings sc=new Settings(base.driver);
+	Statictisc st=new Statictisc(base.driver);
+	
+	
+	// Start Automation
+	
+		
+		onBorading.start();
+		control.Control();
+		//diagnostic.start1();
+		//navigation.Screen3();
+		//sc.Settingscreen();
+		//ass.Assists();
+		//navigation.Screen3();
+		//control.Control();
+		//diagnostic.start1();
+	    //st.statictis();
+		
+	 
+		 
+		
+	} catch (MalformedURLException | InterruptedException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+	
+	
+	
+	
+	
+	
+	
+}
+}

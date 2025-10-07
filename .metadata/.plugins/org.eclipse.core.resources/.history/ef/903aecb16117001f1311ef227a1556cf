@@ -1,0 +1,111 @@
+package uv.app;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.RemoteWebElement;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.ios.IOSDriver;
+
+public class Onboarding{
+	public IOSDriver driver;
+	
+	public Onboarding(IOSDriver d) {
+		driver = d;
+
+	}
+
+	public void start() {
+		System.out.println(driver);
+		try {
+			//Thread.sleep(4000);
+			// driver.findElement(AppiumBy.accessibilityId("Allow Once")).click();
+			Thread.sleep(5000);
+			//driver.findElement(AppiumBy.accessibilityId("Allow")).click();
+			FormPage formPage = new FormPage(driver);
+			formPage.setlocationAccess();
+			formPage.setstarted();
+			Thread.sleep(2000);
+			formPage.setNumber("7439630298");
+			formPage.setRemains();
+			Thread.sleep(13000);
+			formPage.setready();
+			Thread.sleep(50000);
+			
+			
+			
+			//driver.findElement(AppiumBy.accessibilityId("Get Started")).click();
+			
+			//WebElement number = driver.findElement(AppiumBy.accessibilityId("Phone Number"));
+			//number.sendKeys("7439630298");
+			//driver.findElement(AppiumBy.accessibilityId("Continue")).click();
+
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[3]/XCUIElementTypeOther/XCUIElementTypeTextField")).sendKeys("1212");
+			//Thread.sleep(13000);
+			//driver.findElement(AppiumBy.accessibilityId("Continue")).click();
+		
+	
+			// driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeSwitch[`value ==
+			// \"0\"`][1]")).click();
+			// TouchAction touchAction9 = new TouchAction(driver);
+			// int k = 45; // X-coordinate
+			// int l = 794; // Y-coordinate
+
+			// touchAction9.tap(PointOption.point(k, l)).perform();
+
+			// driver.findElement(AppiumBy.accessibilityId("Continue")).click();
+			// Thread.sleep(5000);
+
+			 WebElement
+			ele=driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeScrollView"));
+			 
+			 Map<String, Object> params = new HashMap<String, Object>();
+
+			 params.put("direction", "up");
+			params.put("element",((RemoteWebElement)ele).getId());
+
+			//driver.executeScript("mobile:swipe", params);
+			Thread.sleep(3000);
+		for(int i=0;i<4;i++) {
+		
+			
+			driver.findElement(AppiumBy.accessibilityId("NEXT")).click();
+		}
+		Thread.sleep(2000);
+		
+		formPage.setFinish();
+	Thread.sleep(3000);
+formPage.setFinish2();
+	//for(int j=0;j<2;j++) {
+	//WebElement ele11 =driver.findElement(AppiumBy.iOSClassChain("**/XCUIElementTypeWindow[1]/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]/XCUIElementTypeOther[2]"));
+
+	////Map<String, Object> params11 = new HashMap<String, Object>();
+
+
+	//params11.put("direction", "right");
+	//params11.put("element", ((RemoteWebElement)ele11).getId());
+	//driver.executeScript("mobile:swipe", params11);
+	
+	
+		
+	//}
+	
+
+	 
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	
+
+		
+	
+}
+}
+
+
+
+
