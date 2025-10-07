@@ -1,6 +1,7 @@
 package pages;
 
 import org.openqa.selenium.WebElement;
+
 import io.appium.java_client.pagefactory.AndroidFindBy;
 
 public class Statictics extends BasePage {
@@ -18,7 +19,6 @@ public class Statictics extends BasePage {
     @AndroidFindBy(xpath = "/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View/android.view.View[2]/android.view.View[1]/android.widget.ScrollView")
     public WebElement swipeup;
 
-    // Month buttons
     @AndroidFindBy(xpath = "//android.view.View[@content-desc=\"RIDE STATS\nMarch\"]")
     private WebElement clickMarch;
 
