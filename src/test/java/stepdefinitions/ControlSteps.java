@@ -2,17 +2,20 @@ package stepdefinitions;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.WebElement;
 
 import actions.methods.Control;
 import base.Utils;
+import driver.AppDriver;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import pageobjects.Controllocators;
 
 public class ControlSteps {
 
     private static final Logger logger = LogManager.getLogger(ControlSteps.class);
-
+ Controllocators controlLocators = new Controllocators();
     private Control control;
 
     @Given("the user opens the Control screen")
@@ -24,7 +27,8 @@ public class ControlSteps {
     @When("the user swipes left")
     public void the_user_swipes_left() {
         
-        Utils.swipeElement(control.swipeArea, "left", 0.75);
+       Utils.swipeElement(controlLocators.swString(), "left", 0.75);
+
     }
 
     
@@ -41,15 +45,17 @@ public class ControlSteps {
     }
 
     @When("the user swipes up")
-    public void the_user_swipes_up() throws InterruptedException {
-        Thread.sleep(6000);
-        System.out.println("Swipe area displayed: " + control.swipeArea.isDisplayed());
-        Utils.swipeElement(control.swipeupElement, "up", 0.75);
+    public void the_user_swipes_up()  {
+       WebElement swipeArea = AppDriver.getDriver().findElement(controlLocators.swString());
+
+System.out.println("Swipe area displayed: " + swipeArea.isDisplayed());
+       
+        Utils.swipeElement(controlLocators.swString1(), "up", 0.75);
     }
 
     @Then("the Performance text should be {string}")
     public void the_performance_text_should_be(String expectedText) {
-        control.getperformanceText(expectedText);
+        control.getPerformanceText(expectedText);
     }
 
     // @Then("the Hill Hold text should be {string}")
@@ -74,27 +80,32 @@ public class ControlSteps {
         control.toggleTractionControl();
     }
 
-    @Then("the user adjusts Regen")
-    public void the_user_adjusts_regen() throws InterruptedException {
-        Utils.dragElement(control.Regen, "up", 1);
-        Thread.sleep(5000);
-        Utils.dragElement(control.Regen, "down", 1);
-    }
+@Then("the user adjusts Regen")
+public void the_user_adjusts_regen() throws InterruptedException {
+
+    WebElement regenElement = Utils.waitForElementVisible(controlLocators.regen());
+
+    Utils.dragElement(regenElement, "up", 1);
+
+    Thread.sleep(5000);
+
+    Utils.dragElement(regenElement, "down", 1);
+}
+
 
     @Then("the user clicks Violette")
-    public void the_user_clicks_violette()  {
-      
-        
-        control.getclickviolette();
-        control.getvioletteText("Violette");
-    }
+public void the_user_clicks_violette() {
+
+    control.clickViolette();
+    control.getVioletteText("Violette");
+}
 
     @Then("the user opens Crash Alert")
-    public void the_user_opens_crash_alert() throws InterruptedException {
-      
-        control.getcrashalertText("CRASH ALERT");
-        control.openCrashAlertFlow();
-    }
+public void the_user_opens_crash_alert() {
+
+    control.getCrashAlertText("CRASH ALERT");
+    control.openCrashAlertFlow();
+}
 
     @Then("the user handles ACWS")
     public void the_user_handles_acws() throws InterruptedException {
@@ -104,26 +115,25 @@ public class ControlSteps {
        // Thread.sleep(4000);
         control.handleACWS();
     }
+@Then("the user resets Trips")
+public void the_user_resets_trips() throws InterruptedException {
 
-    @Then("the user resets Trips")
-    public void the_user_resets_trips() throws InterruptedException {
+    control.handleTripsReset();
 
-        control.handleTripsReset();
+    control.trip1();
 
-        control.trip1();
+    Thread.sleep(2000);
 
-        Thread.sleep(2000);
+    control.tripsClick();
 
-        control.tripsclick();
+    control.trip2();
 
-        control.trip2();
+    control.tripsClick();
 
-        control.tripsclick();
+    control.trip3();
 
-        control.trip3();
-
-        control.tripsclick();
-    }
+    control.tripsClick();
+}
 
     @Then("the user opens Console")
     public void theUserSelectsTheRadarOrParallaxTheme() {
@@ -134,22 +144,21 @@ public class ControlSteps {
    
 
     @Then("the user selects Day Auto or Night mode")
-    public void the_user_selects_day_auto_or_night_mode() throws InterruptedException {
+    public void the_user_selects_day_auto_or_night_mode()  {
 
-        Thread.sleep(3000);
+      
 
         control.selectDayAutoOrNightMode();
     }
 
-    @Then("the user verifies Bluetooth")
-    public void the_user_verifies_bluetooth() throws InterruptedException {
+  @Then("the user verifies Bluetooth")
+public void the_user_verifies_bluetooth() {
 
-        Thread.sleep(2000);
+   
 
-        control.BLUETOOTH();
+    control.bluetooth();
 
-        Utils.swipeElement(control.swipedown, "down", 0.75);
-    }
+}
 
     @Then("all Control interactions should complete successfully")
     public void all_control_interactions_should_complete_successfully() {

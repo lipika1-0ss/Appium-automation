@@ -1,138 +1,62 @@
 package actions.methods;
 
-import java.time.Duration;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.TimeoutException;
+
+
+
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import base.Utils;
 import driver.AppDriver;
-import io.appium.java_client.pagefactory.AndroidFindBy;
 import pageobjects.Controllocators;
 
 public class Control extends BasePage{
+    Controllocators controlLocators = new Controllocators();
 	//public AndroidDriver driver;
 
 	
 
 	
-	@AndroidFindBy(xpath = Controllocators.SW_STRING)
-    public WebElement swipeArea;
+	// @AndroidFindBy(xpath = Controllocators.SW_STRING)
+    // public WebElement swipeArea;
        
 	//
 	
 	
-	@AndroidFindBy(uiAutomator = Controllocators.SW_STRING1)
-    public WebElement swipeupElement;
+	// @AndroidFindBy(uiAutomator = Controllocators.SW_STRING1)
+    // public WebElement swipeupElement;
 	
 	
-	@AndroidFindBy(xpath = Controllocators.TRACTION_CONTROL)
-    private WebElement tractionControl;
 	
-	@AndroidFindBy(accessibility = Controllocators.CONSOL_STRING)
-	    private WebElement consoleButton;
-	
-	@AndroidFindBy(accessibility = Controllocators.ACWS_STRING)
-	    private WebElement acws;
-	
-	
-	@AndroidFindBy(xpath=  Controllocators.VIOLETTE_STRING)
-    private WebElement violette;
-	
-	 @AndroidFindBy(accessibility = Controllocators.CRASH_ALERT_STRING)
-	    private WebElement crashAlert;
-	 
-	 
-	 @AndroidFindBy (uiAutomator=  Controllocators.IMAGE_VIEW)
-	    private WebElement editcontact;
-	 
-	 @AndroidFindBy (accessibility=  Controllocators.DEK_STRING)
-	    private WebElement deltaWatch;
-	 
-	 
-	 @AndroidFindBy(xpath=Controllocators.REGEN_STRING)
-	 public WebElement Regen;
-	 
-	 @AndroidFindBy(xpath=Controllocators.ABS_STRING)
-	 		
-	 public WebElement ABS;
-	 
-	 
-	 @AndroidFindBy(xpath=Controllocators.REAR_ABS_STRING)
-		
-	 public WebElement RearAbs;
-	 
-	 @AndroidFindBy(xpath=Controllocators.ALLOW_BUTTON)
-     public WebElement allowButton;
-
-     @AndroidFindBy(accessibility=Controllocators.CONTROLS_STRING)
-     private WebElement verElement;
-
-     @AndroidFindBy(accessibility=Controllocators.READY_STRING)
-       private WebElement ready;
-
-       @AndroidFindBy(accessibility=Controllocators.TRIPS_STRING)
-       private WebElement tripsTab;
-
-       @AndroidFindBy(uiAutomator =Controllocators.RESET_STRING)
-       private WebElement trips1;
-       
-       @AndroidFindBy(xpath=Controllocators.RESET_BUTTON1)
-       private WebElement resetButtons;
-	   
-       @AndroidFindBy(uiAutomator=Controllocators.RESET_BUTTON)
-       public WebElement trips2;
-       
-
-       @AndroidFindBy(uiAutomator=Controllocators.RESET_BUTTON2)
-       public WebElement trips3;
-
-       @AndroidFindBy(uiAutomator=Controllocators.RADAR_STRING)
-    public WebElement radar;
-
-    @AndroidFindBy(uiAutomator=Controllocators.PARR_STRING)
-                public WebElement parallax;
-
-@AndroidFindBy(uiAutomator=Controllocators.NIGHT_STRING)
-                public WebElement nightmode;
-               
-       
 
 
-@AndroidFindBy(uiAutomator=Controllocators.AUTO_STRING)
-                    
-        private WebElement Automode;
-  
-        @AndroidFindBy(uiAutomator=Controllocators.DAY_STRING)
-                        private WebElement Daymode;
-
-  @AndroidFindBy(xpath=Controllocators.B_STRING)
-            
-        
-            private WebElement bluetooth;
-
-@AndroidFindBy(accessibility="Performance")
-private WebElement performance;
    
-@AndroidFindBy(xpath="//android.widget.FrameLayout[@resource-id=\"android:id/content\"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View[5]")
-public WebElement swipedown;
+// @AndroidFindBy(xpath="//android.widget.FrameLayout[@resource-id=\"android:id/content\"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.view.View[5]")
+// public WebElement swipedown;
 
 
 	 
 
 public String getControlText(String expectedMessage) {
-    return getTextAndVerify(verElement, expectedMessage, "CONTROL text is incorrect");
+   return getTextAndVerify(
+    Utils.waitForElementVisible(controlLocators.controls()),
+    expectedMessage,
+    "CONTROL text is incorrect");
 }
 
 public String getReadyText(String expectedMessage) {
-    return getTextAndVerify(ready, expectedMessage, "READY text is incorrect");
+    return getTextAndVerify(
+            Utils.waitForElementVisible(controlLocators.ready()),
+            expectedMessage,
+            "READY text is incorrect");
 }
 
-public String getperformanceText(String expectedMessage) {
-    return getTextAndVerify( performance,expectedMessage, "performance text is incorrect");
+
+public String getPerformanceText(String expectedMessage) {
+    return getTextAndVerify(
+            Utils.waitForElementVisible(controlLocators.performance()),
+            expectedMessage,
+            "Performance text is incorrect");
 }
 
 
@@ -143,22 +67,28 @@ public String getperformanceText(String expectedMessage) {
 // return getTextAndVerify( hillhold ,expectedMessage, "HILL HOLD text is incorrect");
 
 // }
-public String getrearabstext(String expectedMessage ){
-return getTextAndVerify( RearAbs,expectedMessage, "rearabs text is incorrect");
-
-}
-
-public String getvioletteText(String expectedMessage ){
-return getTextAndVerify(violette,expectedMessage, "Violette  text is incorrect");
-
+public String getRearAbsText(String expectedMessage) {
+    return getTextAndVerify(
+            Utils.waitForElementVisible(controlLocators.rearAbs()),
+            expectedMessage,
+            "Rear ABS text is incorrect");
 }
 
 
-public String getcrashalertText(String expectedMessage ){
-return getTextAndVerify(crashAlert,expectedMessage, "crashAlert  text is incorrect");
-
+public String getVioletteText(String expectedMessage) {
+    return getTextAndVerify(
+            Utils.waitForElementVisible(controlLocators.violette()),
+            expectedMessage,
+            "Violette text is incorrect");
 }
 
+
+public String getCrashAlertText(String expectedMessage) {
+    return getTextAndVerify(
+            Utils.waitForElementVisible(controlLocators.crashAlert()),
+            expectedMessage,
+            "Crash Alert text is incorrect");
+}
 
 
 
@@ -177,192 +107,157 @@ return getTextAndVerify(crashAlert,expectedMessage, "crashAlert  text is incorre
 
 	
 	public void toggleHillHold() {
-        WebElement hillHold = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//android.widget.ImageView[@content-desc=\"HILL HOLD\"]")));
-        if ("false".equals(hillHold.getAttribute("checked"))) {
-            hillHold.click();
-            System.out.println("Hill Hold enabled.");
-        } else {
-            System.out.println("Hill Hold already ON.");
-        }
-        }
+
+    WebElement hillHold = Utils.waitForElementVisible(controlLocators.hillhold());
+
+    if ("false".equals(hillHold.getAttribute("checked"))) {
+        hillHold.click();
+        System.out.println("Hill Hold enabled.");
+    } else {
+        System.out.println("Hill Hold already ON.");
+    }
+}
 	
 	public void toggleABSOrRearABS() {
-	    try {
-	        if (RearAbs.isDisplayed()) {
-	            Utils.safeClick(RearAbs);
-	            System.out.println("Rear ABS toggled.");
-	        }
-	    } catch (Exception e) {
-	        try {
-	            if (ABS.isDisplayed()) {
-	                Utils.safeClick(ABS);
-	                System.out.println("ABS toggled.");
-	            }
-	        } catch (Exception ex) {
-	            System.out.println("Neither ABS nor Rear ABS found.");
-	        }
-	    }
-	}
+
+    try {
+
+        if (Utils.waitForElementVisible(controlLocators.rearAbs()).isDisplayed()) {
+            Utils.safeClick(controlLocators.rearAbs());
+            System.out.println("Rear ABS toggled.");
+        }
+
+    } catch (Exception e) {
+
+        try {
+
+            if (Utils.waitForElementVisible(controlLocators.abs()).isDisplayed()) {
+                Utils.safeClick(controlLocators.abs());
+                System.out.println("ABS toggled.");
+            }
+
+        } catch (Exception ex) {
+            System.out.println("Neither ABS nor Rear ABS found.");
+        }
+    }
+}
       
         
         
         
         public void toggleTractionControl() throws InterruptedException {
-            for (int i = 0; i < 3; i++) {
-                tractionControl.click();
-                Thread.sleep(2000);
-                
-            }
-            System.out.println("Traction Control toggled across levels.");
-        }
+
+    for (int i = 0; i < 3; i++) {
+        Utils.safeClick(controlLocators.tractionControl());
+        //Thread.sleep(2000);
+    }
+
+    System.out.println("Traction Control toggled.");
+}
         
-        public void getclickviolette() {
-            WebDriverWait wait = new WebDriverWait(AppDriver.getDriver(), Duration.ofSeconds(20));
-            WebElement violetteBtn = wait.until(ExpectedConditions.elementToBeClickable(violette));
-            violetteBtn.click();
-            System.out.println("Clicked on Violette");
-        }
+        public void clickViolette() {
 
-      
+    Utils.safeClick(controlLocators.violette());
 
-        public void openCrashAlertFlow() {
-              WebDriverWait wait = new WebDriverWait(AppDriver.getDriver(), Duration.ofSeconds(30));
-               WebElement crashElement= wait.until(ExpectedConditions.elementToBeClickable(crashAlert));
-           crashElement.click(); 
-           
-            editcontact.click();
-            //alloWebElement.click();
-            
-            //navigaElement.click();
+    System.out.println("Clicked on Violette");
+}
 
-            AppDriver.getDriver().navigate().back();
-        
-            //AppDriver.getDriver().navigate().back();
-        }
-        
-        public void handleACWS() {
-            acws.click();
-            AppDriver.getDriver().navigate().back();
+       public void openCrashAlertFlow() {
 
+    Utils.safeClick(controlLocators.crashAlert());
 
-             WebDriverWait wait = new WebDriverWait(AppDriver.getDriver(), Duration.ofSeconds(30));
-               WebElement dElement= wait.until(ExpectedConditions.elementToBeClickable(deltaWatch));
+    Utils.safeClick(controlLocators.imageView());
 
-           dElement.click();
-            
-            AppDriver.getDriver().navigate().back();
-        }
-        
-        public void handleTripsReset()  {
-            tripsTab.click();
-
-        }
-public void trip1()
-{
-    trips1.click(); 
-    
-
+    AppDriver.getDriver().navigate().back();
 }
 
 
-public void tripsclick()
-{
- resetButtons.click();
-}
-public void trip2()
-{
-trips2.click();
+public void handleACWS() {
 
+    Utils.safeClick(controlLocators.acws());
+
+    AppDriver.getDriver().navigate().back();
+
+    Utils.safeClick(controlLocators.deltaWatch());
+
+    AppDriver.getDriver().navigate().back();
 }
-public void trip3 ()
-{
-trips3.click();
+        
+       public void handleTripsReset() {
+    Utils.safeClick(controlLocators.trips());
 }
 
+public void trip1() {
+    Utils.safeClick(controlLocators.reset());
+}
+
+public void tripsClick() {
+    Utils.safeClick(controlLocators.resetButton1());
+}
+
+public void trip2() {
+    Utils.safeClick(controlLocators.resetButton());
+}
+
+public void trip3() {
+    Utils.safeClick(controlLocators.resetButton2());
+}
 
                 // Read state from content-desc (can change to "text"/"checked" if needed)
                
-        
-        
-        
         public void selectRadarOrParallaxTheme() {
-            consoleButton.click();
-            System.out.println("Console button clicked. Waiting for themes to load...");
 
-try {
-        // Wait up to 5 seconds for Radar theme
-        WebElement radarTheme = wait.until(ExpectedConditions.visibilityOf(radar));
-if (radarTheme.isDisplayed()) {
-            Utils.safeClick(radarTheme);
-            System.out.println("✅ Radar theme selected successfully!");
-            
-        }
-        } catch (TimeoutException e) {
-        System.out.println("Radar theme not found, trying Parallax...");
-    }
+    Utils.safeClick(controlLocators.console());
+
     try {
-        // Wait up to 5 seconds for Parallax theme
-        WebElement parallaxTheme = wait.until(ExpectedConditions.visibilityOf(parallax));
-        if (parallaxTheme.isDisplayed()) {
-            Utils.safeClick(parallaxTheme);
-            System.out.println("✅ Parallax theme selected successfully!");
-        
-        }
-    } catch (TimeoutException e) {
-        System.out.println("⚠️ Parallax theme not found.");
-    }
 
+        Utils.waitForElementVisible(controlLocators.radar());
+
+        Utils.safeClick(controlLocators.radar());
+
+    } catch (Exception e) {
+
+        Utils.safeClick(controlLocators.parallaxTheme());
+    }
 }
-
         
         
-        public void selectDayAutoOrNightMode()  {
-try {
-        WebElement day = wait.until(ExpectedConditions.visibilityOf(Daymode));
-        Utils.safeClick(day);
-        System.out.println("✅ Day Mode selected successfully!");
         
-    } catch (TimeoutException e) {
-        System.out.println("Day Mode not found, trying Auto Mode...");
-    }
-
+        
+        
+       public void selectDayAutoOrNightMode() {
 
     try {
-        WebElement auto = wait.until(ExpectedConditions.visibilityOf(Automode));
-        Utils.safeClick(auto);
-        System.out.println("✅ Auto Mode selected successfully!");
-        
-    } catch (TimeoutException e) {
-        System.out.println("Auto Mode not found, trying Night Mode...");
+
+        Utils.safeClick(controlLocators.dayMode());
+
+    } catch (Exception e) {
+
+        try {
+
+            Utils.safeClick(controlLocators.autoMode());
+
+        } catch (Exception ex) {
+
+            Utils.safeClick(controlLocators.nightTheme());
+        }
     }
-
-
-    try {
-        WebElement night = wait.until(ExpectedConditions.visibilityOf(nightmode));
-        Utils.safeClick(night);
-        System.out.println("✅ Night Mode selected successfully!");
-        
-    } catch (TimeoutException e) {
-        System.out.println("⚠️ Night Mode not found.");
-    }
-
-    
+}
     
 
 
 
     
  
-}
-public void BLUETOOTH()
-{
 
- bluetooth.click();
- AppDriver.getDriver().navigate().back();
-}
+public void bluetooth() {
 
+    Utils.safeClick(controlLocators.bluetoothDisconnected());
+
+    AppDriver.getDriver().navigate().back();
 }
          
+}
 
     
         

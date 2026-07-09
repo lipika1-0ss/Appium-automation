@@ -108,6 +108,19 @@ public class Utils {
                         "direction", direction,
                         "percent", percent));
     }
+    public static void swipeElement(By locator, String direction, double percent) {
+
+    WebElement element = waitForElementVisible(locator);
+
+    ((JavascriptExecutor) AppDriver.getDriver()).executeScript(
+            "mobile: swipeGesture",
+            ImmutableMap.of(
+                    "elementId", ((RemoteWebElement) element).getId(),
+                    "direction", direction,
+                    "percent", percent));
+}
+
+    
 
     // ---------- SCROLL ----------
 

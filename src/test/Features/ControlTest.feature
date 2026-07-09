@@ -9,7 +9,7 @@ Feature: Control Screen
     And the Ready status should be "READY"
 
     When the user swipes up
-    Then the Performance text should be "PERFORMANCE"
+    Then the Performance text should be "Performance"
 
     When the user toggles Hill Hold
     And the user toggles ABS or Rear ABS

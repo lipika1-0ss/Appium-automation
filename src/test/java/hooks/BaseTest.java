@@ -53,31 +53,46 @@ public class BaseTest {
 	    }
 	
 	 
-	 
-	 
 	 @AfterSuite(alwaysRun = true)
-	    public void generateAllureReport() {
-	        try {
-	            // Generate Allure report
-	            ProcessBuilder generateBuilder = new ProcessBuilder("/opt/homebrew/bin/allure", "generate", "allure-results", "-o", "allure-report", "--clean");
-	            generateBuilder.inheritIO();
-	            Process generateProcess = generateBuilder.start();
-	            generateProcess.waitFor();
+public void generateAllureReport() {
 
-	            // Open the Allure report
-	            ProcessBuilder openBuilder = new ProcessBuilder("/opt/homebrew/bin/allure", "open", "allure-report");
-	            openBuilder.inheritIO();
-	            Process openProcess = openBuilder.start();
-	            openProcess.waitFor();
+    System.out.println("===== AFTER SUITE EXECUTED =====");
 
-	            System.out.println("Allure report served successfully");
-	        } catch (IOException | InterruptedException e) {
-	            System.err.println("Failed to serve Allure Report");
-	            e.printStackTrace();
-	            
-	            
-	        }
-	 }
+    try {
+
+        ProcessBuilder generateBuilder = new ProcessBuilder(
+                "/opt/homebrew/bin/allure",
+                "generate",
+                "allure-results",
+                "-o",
+                "allure-report",
+                "--clean"
+        );
+
+        generateBuilder.inheritIO();
+
+        Process generateProcess = generateBuilder.start();
+        generateProcess.waitFor();
+
+
+        ProcessBuilder openBuilder = new ProcessBuilder(
+                "/opt/homebrew/bin/allure",
+                "open",
+                "allure-report"
+        );
+
+        openBuilder.inheritIO();
+        openBuilder.start();
+
+
+        System.out.println("Allure report opened successfully");
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+	 
+	 
 }
 	        
 

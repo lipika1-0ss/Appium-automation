@@ -58,27 +58,5 @@ public By contactUs() {
 
 //Store UI locators only.
 //     public static final String ASSIST_CLICK ="//android.widget.FrameLayout[@resource-id=\"android:id/content\"]/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.widget.ImageView[4]";
-//             ;
-            
-
-//     public static final String FEEDBACK_CLICK =
-//             "Feedback";
-
-
-//     public static final String DESCRIPTION_CLICK =
-//             "//android.widget.EditText";
-
-   
-
-//     public static final String SUBMIT_CLICK = "//android.widget.Button[@content-desc=\"Report Issue\"]";
-//      public static final String PRIV_STRING="Privacy";
-//      public static final String TERMS_STRING="Privacy Notice";
-//      public static final String PRIVACY_STRING="Terms & Conditions";
-   
-// public static final String USER_MANUAL_CLICK = "//android.view.View[@content-desc=\"User's Manual\"]";
-// public static final String LOCKDOWN_CLICK = "//android.view.View[@content-desc=\"Lockdown\"]";
-// public static final String ROADSIDEASSIST_CLICK = "Roadside Assist";
-// public static final String UVSQUADRON_CLICK = "UV Squadron";
-// public static final String CONTACTUS_CLICK = "Contact Us";
 
  }
