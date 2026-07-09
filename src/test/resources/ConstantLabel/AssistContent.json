@@ -1,0 +1,18 @@
+{
+  "Android": {
+    "Assist": {
+      "assist": "//android.widget.FrameLayout[@resource-id='android:id/content']/android.widget.FrameLayout/android.view.View/android.view.View/android.view.View/android.widget.ImageView[4]",
+      "feedback": "Feedback",
+      "description": "//android.widget.EditText",
+      "reportIssue": "Report Issue",
+      "privacy": "Privacy",
+      "privacyNotice": "Privacy Notice",
+      "termsAndConditions": "Terms & Conditions",
+      "userManual": "User's Manual",
+      "lockdown": "Lockdown",
+      "roadsideAssist": "Roadside Assist",
+      "uvSquadron": "UV Squadron",
+      "contactUs": "Contact Us"
+    }
+  }
+}

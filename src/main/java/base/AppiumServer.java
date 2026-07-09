@@ -12,6 +12,7 @@
 	
 	public class AppiumServer {
 	    static AppiumDriverLocalService server;
+		//Starts and stops the Appium server.
 
 	    private static void setInstance(){
 	        AppiumServiceBuilder builder = new AppiumServiceBuilder();

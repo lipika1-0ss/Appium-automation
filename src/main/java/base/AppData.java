@@ -2,7 +2,7 @@ package base;
 
 public class AppData {
 	
-	
+	//Stores runtime configuration values like platform and cloud settings.
 
 	
 	    public static String platform = System.getProperty("platform", "android");

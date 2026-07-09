@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Properties;
 import java.net.MalformedURLException;
+
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.time.Duration;
 
@@ -20,7 +22,7 @@ import io.appium.java_client.ios.options.XCUITestOptions;
 import io.appium.java_client.ios.IOSDriver;
 
 public class AppFactory {
-
+//Creates Android or iOS driver based on the platform.
 	
 	
   static AppiumDriver driver;
@@ -34,15 +36,40 @@ public class AppFactory {
         browserstackOptions.put("appiumVersion", "2.4.1");
         return browserstackOptions;
     }
+        private static void clearAppData(String packageName) throws IOException, InterruptedException {
+        String command = "adb shell pm clear " + packageName;
+        Process process = Runtime.getRuntime().exec(command);
+        process.waitFor();
+        System.out.println("✅ Cleared app data for: " + packageName);
+    }
 
-    private static void android_launchApp() throws IOException {
 
-        //browserstackOptions = getBrowserstackOptions();
+    private static void android_launchApp() throws IOException, URISyntaxException {
+
+        //browserstackOptions = getBrowserstackOptions()
     	Properties prop = new Properties() ;
-    	FileInputStream file = new FileInputStream("/Users/APP4.0/Uvapp4.0/uvapp/src/test/java/Properties/Config.properties");
-    	prop.load(file);
+        String path = System.getProperty("user.dir")
+        + "/src/test/java/Properties/Config.properties";
+        FileInputStream file = new FileInputStream(path);
+prop.load(file);
+
+    	
     	Log =LogManager.getLogger(AppFactory.class);
     	 Log.info("🚀 Log4j2 Initialized Successfully!");
+         String packageName = prop.getProperty("appPackage"); // make sure this key exists in your Config.properties
+         if (packageName != null && !packageName.isEmpty()) {
+             try {
+                 clearAppData(packageName);
+            } catch (Exception e) {
+                Log.warn("⚠️ Failed to clear app data: " + e.getMessage());
+            }
+         } else {
+             Log.warn("⚠️ appPackage not found in Config.properties — skipping clear data step.");
+         }
+
+
+
+
         UiAutomator2Options options = new UiAutomator2Options();
         options.setCapability("platformName", prop.getProperty("platformName"));
         options.setPlatformVersion(prop.getProperty("platformVersion"));
@@ -84,15 +111,7 @@ public class AppFactory {
            	
         }
     }
-        
-    
-		
-			
-   
-
-    
-    
-    public static void launchApp() throws IOException {
+    public static void launchApp() throws IOException ,URISyntaxException{
     	System.out.println("entering into launchapp");
         if(AppData.platform.contains("ios")){
             ios_launchApp();
@@ -105,12 +124,6 @@ public class AppFactory {
             	 throw new SkipException("Enter valid platform value, android/ios");
     }  
     }
-
-           
-               
-    
-
-
 
 
 
